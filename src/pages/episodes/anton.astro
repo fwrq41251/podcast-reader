@@ -2,6 +2,7 @@
 import Shell from '../../layouts/Shell.astro';
 import { frontmatter as previous } from '../../content/glauber.md';
 import { Content, frontmatter as episode, getHeadings } from '../../content/anton.md';
+import { transcripts } from '../../lib/transcripts.js';
 
 const headings = getHeadings().filter(({ depth }) => depth === 2);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -40,6 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <Content />
         <div class="source">
           <p>摘要根据节目英文自动字幕整理。</p>
+          {transcripts.anton && <a href={`${base}/episodes/anton/transcript/`}>在站内阅读英文原文</a>}
           <a href={episode.video}>英文原节目与字幕</a>
           <a href={`${base}/episodes/glauber/`}>上一期：{previous.guest}</a>
           <a href={`${base}/`}>返回首页</a>

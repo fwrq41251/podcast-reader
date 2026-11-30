@@ -1,0 +1,51 @@
+---
+import Shell from '../../../layouts/Shell.astro';
+import { episodes } from '../../../lib/episodes.js';
+import { transcripts } from '../../../lib/transcripts.js';
+
+export function getStaticPaths() {
+  return episodes
+    .filter(({ slug }) => transcripts[slug])
+    .map(({ slug, frontmatter }) => ({
+      params: { slug },
+      props: { episode: frontmatter, transcript: transcripts[slug] },
+    }));
+}
+
+const { episode, transcript } = Astro.props;
+const { Content, frontmatter } = transcript;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const slug = Astro.params.slug;
+---
+<Shell title={`英文原文 · ${episode.originalTitle} · Podcast Notes`} description={`阅读 ${episode.originalTitle} 的英文原文。`}>
+  <main id="main">
+    <header class="article-hero">
+      <p class="kicker" lang="en">{episode.show}</p>
+      <h1 lang="en">{episode.originalTitle}</h1>
+      <div class="byline"><span lang="en">{episode.guest}</span></div>
+    </header>
+    <div class="article-art" aria-hidden="true">
+      <img src={`${base}/mountain-watercolor.jpg`} width="1536" height="1024" alt="" />
+    </div>
+    <article class="transcript">
+      <h2>英文原文</h2>
+      {frontmatter.note && <p class="transcript-note">{frontmatter.note}</p>}
+      <div class="transcript-text" lang="en"><Content /></div>
+      <div class="source">
+        <a href={`${base}/episodes/${slug}/`}>返回中文导读</a>
+        <a href={episode.video}>查看英文原节目</a>
+        <a href={`${base}/`}>返回首页</a>
+      </div>
+    </article>
+  </main>
+</Shell>
+
+<style>
+  .transcript { width: min(100%, 43rem); margin: 0 auto; padding: clamp(2rem, 4.5vw, 3.45rem) 0 4rem; }
+  .transcript h2 { color: var(--accent); font: 600 .875rem/1.55 var(--sans); }
+  .transcript-note { margin-top: 1rem; color: var(--quiet); font: .9rem/1.7 var(--sans); }
+  .transcript-text { margin-top: 1.4rem; overflow-wrap: anywhere; font: 400 1.1rem/1.85 var(--latin); }
+  .transcript-text :global(p + p) { margin-top: 1em; }
+  .transcript-text :global(h2), .transcript-text :global(h3) { margin: 2rem 0 .7rem; line-height: 1.4; }
+  .transcript-text :global(a) { color: var(--accent); }
+</style>

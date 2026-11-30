@@ -65,7 +65,21 @@ description: 用一两句话介绍这期节目的主要内容。
 
 `originalTitle`、`show`、`guest`、`date`、`video` 和 `description` 必须填写，其中 `date` 必须是带引号的 `YYYY-MM-DD` 格式。`title` 可以作为内容记录保留。`topics` 是可选的主题字符串数组，尽量沿用已有主题；首页可以按主题筛选，也可以搜索标题、节目、嘉宾、简介和主题。`transcript` 是可选的英文逐字稿链接；如果没有可靠的公开链接，删除这一行。也可以用可选的 `references` 字段记录补充资料链接。
 
-正文使用二级标题 `##` 划分章节，页面会自动从二级标题生成目录；三级标题 `###` 可以用于章节内的小标题。英文逐字稿链接指向外部页面，网站不会自动下载或保存逐字稿。整理内容时，区分嘉宾观点、主持人的提问与资料核对的范围。
+正文使用二级标题 `##` 划分章节，页面会自动从二级标题生成目录；三级标题 `###` 可以用于章节内的小标题。整理内容时，区分嘉宾观点、主持人的提问与资料核对的范围。
+
+### 站内英文原文
+
+有可发布的英文逐字稿时，在 `src/transcripts/` 添加与单集文件同名的 Markdown 文件，例如 `src/transcripts/example.md` 对应 `src/content/example.md`：
+
+```markdown
+---
+note: '英文自动字幕，未经人工校对。'
+---
+
+Speaker: Transcript text goes here.
+```
+
+`note` 可选，用于说明字幕来源、准确性或覆盖范围。构建时会生成 `/episodes/example/transcript/`，并在该单集的中文导读中显示站内阅读入口。没有原文文件的单集不会显示该入口。已有的 `transcript` 字段仍用于外部逐字稿链接。网站不会自动下载逐字稿；加入公开仓库前应确认有权发布。
 
 保存后，网站会自动生成 `/episodes/example/` 并加入首页；网址取自文件名，建议使用小写字母、数字和连字符。首页按 `date` 从新到旧排列。同一天的节目按文件名排序。
 
@@ -81,6 +95,7 @@ GitHub Pages 站点使用 `/podcast-reader/` 子路径；部署工作流通过 `
 
 ```text
 src/content/              单集 Markdown 内容
+src/transcripts/          可发布的英文原文，文件名对应单集
 src/lib/episodes.js       自动读取、检查并排序单集
 src/pages/index.astro     首页入口
 src/components/AlbumHome.astro 首页和节目列表

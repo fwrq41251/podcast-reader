@@ -1,6 +1,7 @@
 ---
 import Shell from '../../layouts/Shell.astro';
 import { episodes } from '../../lib/episodes.js';
+import { transcripts } from '../../lib/transcripts.js';
 
 export function getStaticPaths() {
   return episodes
@@ -11,6 +12,7 @@ export function getStaticPaths() {
 const { Content, frontmatter: episode, getHeadings } = Astro.props.episode;
 const headings = getHeadings().filter(({ depth }) => depth === 2);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const slug = Astro.params.slug;
 ---
 <Shell title={`${episode.originalTitle} · Podcast Notes`} description={episode.description}>
   <main id="main">
@@ -39,6 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h2 id="summary-title" class="summary-title">内容摘要</h2>
         <Content />
         <div class="source">
+          {transcripts[slug] && <a href={`${base}/episodes/${slug}/transcript/`}>在站内阅读英文原文</a>}
           <a href={episode.video}>查看英文原节目</a>
           {episode.transcript && <a href={episode.transcript}>阅读英文逐字稿</a>}
           {episode.references && <a href={episode.references}>查看剪辑资料</a>}

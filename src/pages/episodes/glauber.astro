@@ -1,6 +1,7 @@
 ---
 import Shell from '../../layouts/Shell.astro';
 import { Content, frontmatter as episode, getHeadings } from '../../content/glauber.md';
+import { transcripts } from '../../lib/transcripts.js';
 
 const headings = getHeadings().filter(({ depth }) => depth === 2);
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -34,7 +35,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         <h2 id="summary-title" class="summary-title">内容摘要</h2>
         <Content />
         <div class="source">
-          <p>节目内容的中文整理。英文逐字稿公开片段可在下方查看，完整逐字稿暂未收录。</p>
+          <p>{transcripts.glauber ? '节目内容的中文整理。' : '节目内容的中文整理。英文逐字稿公开片段可在下方查看，完整逐字稿暂未收录。'}</p>
+          {transcripts.glauber && <a href={`${base}/episodes/glauber/transcript/`}>在站内阅读英文原文</a>}
           <a href={episode.video}>查看完整节目</a>
           <a href="https://podcastrex.com/shows/wookash-podcast/can-you-build-a-better-sqlite-glauber-costa/transcript">英文逐字稿公开片段</a>
           <a href={`${base}/episodes/anton/`}>下一期：Anton</a>
