@@ -1,0 +1,42 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { frontmatter as glauber } from '../content/glauber.md';
+import { frontmatter as anton } from '../content/anton.md';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const episodes = [
+  { ...anton, slug: 'anton' },
+  { ...glauber, slug: 'glauber' },
+];
+---
+<Shell title="Podcast Notes" description="英文播客的中文导读。">
+  <main id="main" class="home">
+    <header class="home-intro">
+      <p class="home-eyebrow" lang="en">A listening journal</p>
+      <h1 lang="en">Podcast Notes</h1>
+      <p class="home-subtitle">把值得回味的对话，慢慢读完。</p>
+    </header>
+    <figure class="home-art">
+      <img src={`${base}/mountain-watercolor.jpg`} width="1536" height="1024" fetchpriority="high" alt="水彩画中的山谷，晨雾穿过林间，河水沿山脚弯向远方" />
+    </figure>
+    <section class="home-library" aria-labelledby="library-title">
+      <div class="library-heading">
+        <div>
+          <p class="home-eyebrow" lang="en">The collection</p>
+          <h2 id="library-title">从一场对话开始</h2>
+        </div>
+        <p>英文播客 · 中文导读</p>
+      </div>
+      <div class="home-episodes">
+        {episodes.map((episode) => (
+          <article class="home-episode">
+            <p class="episode-show" lang="en">{episode.show}</p>
+            <h3 lang="en"><a href={`${base}/episodes/${episode.slug}/`}>{episode.originalTitle}</a></h3>
+            <p class="episode-description">{episode.description}</p>
+            <a class="episode-link" href={`${base}/episodes/${episode.slug}/`} aria-label={`阅读 ${episode.originalTitle} 中文导读`}>阅读导读</a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Shell>
