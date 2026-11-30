@@ -10,9 +10,7 @@ const [latest, ...archive] = episodes;
   <main id="main" class="album">
     <header class="album-cover">
       <div class="cover-copy">
-        <p class="cover-note" lang="en">A listening journal</p>
         <h1 lang="en">Podcast<br />Notes<span>.</span></h1>
-        <p class="cover-description">把值得回味的对话，<br />慢慢读完。</p>
       </div>
       <figure class="cover-art">
         <img src={`${base}/mountain-watercolor.jpg`} width="1536" height="1024" alt="水彩画中的山谷，晨雾穿过林间，河水沿山脚弯向远方" />
@@ -21,11 +19,7 @@ const [latest, ...archive] = episodes;
 
     <section class="collection" aria-labelledby="collection-title">
       <div class="collection-heading">
-        <div>
-          <p class="section-note" lang="en">The collection</p>
-          <h2 id="collection-title">从一场对话开始</h2>
-        </div>
-        <p class="collection-description">一些关于创造、技术与思考的记录</p>
+        <h2 id="collection-title">从一场对话开始</h2>
       </div>
 
       <div class="filter" data-filter hidden>
@@ -51,7 +45,7 @@ const [latest, ...archive] = episodes;
 
       {latest && (
         <article class="featured episode" data-search={[latest.frontmatter.originalTitle, latest.frontmatter.title, latest.frontmatter.show, latest.frontmatter.guest, latest.frontmatter.description, ...(latest.frontmatter.topics ?? [])].filter(Boolean).join(' ')} data-topics={JSON.stringify(latest.frontmatter.topics ?? [])}>
-          <div class="featured-label"><span>最近收录</span><span lang="en">Latest reading</span></div>
+          <div class="featured-label">最近收录</div>
           <div class="featured-content">
             <p class="episode-show" lang="en">{latest.frontmatter.show}</p>
             <h3 lang="en"><a href={`${base}/episodes/${latest.slug}/`}>{latest.frontmatter.originalTitle}</a></h3>
@@ -83,16 +77,13 @@ const [latest, ...archive] = episodes;
   .album { width: min(100%, 68rem); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) 0 7rem; }
   .album-cover { display: grid; grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); align-items: center; min-height: 26rem; }
   .cover-copy { padding: 2rem 2rem 2rem clamp(0rem, 3vw, 2rem); }
-  .cover-note, .section-note { color: #728074; font: italic 1rem/1.5 var(--latin); }
-  .cover-copy h1 { margin: 1.3rem 0 0; color: var(--ink); font: 400 clamp(3.4rem, 6.5vw, 6rem)/.98 var(--latin); letter-spacing: -.045em; }
+  .cover-copy h1 { margin: 0; color: var(--ink); font: 400 clamp(3.4rem, 6.5vw, 6rem)/.98 var(--latin); letter-spacing: -.045em; }
   .cover-copy h1 span { color: #93a38e; }
-  .cover-description { margin-top: 2rem; color: var(--quiet); font: 400 1rem/2 var(--serif); letter-spacing: .08em; }
   .cover-art { height: 100%; min-height: 26rem; overflow: hidden; }
   .cover-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
   .collection { width: min(100%, 57rem); margin: clamp(5rem, 9vw, 8rem) auto 0; }
   .collection-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; padding-bottom: 1.7rem; border-bottom: 1px solid var(--rule); }
-  .collection-heading h2 { margin-top: .5rem; font: 600 clamp(1.6rem, 2.5vw, 2rem)/1.45 var(--serif); letter-spacing: .03em; }
-  .collection-description { padding-bottom: .2rem; color: #728074; font: .9rem/1.7 var(--serif); }
+  .collection-heading h2 { font: 600 clamp(1.6rem, 2.5vw, 2rem)/1.45 var(--serif); letter-spacing: .03em; }
   .filter { padding: 1.3rem 0 0; }
   .filter-bar { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
   .search { display: flex; align-items: center; gap: .7rem; width: min(100%, 22rem); border-bottom: 1px solid transparent; }
@@ -112,8 +103,7 @@ const [latest, ...archive] = episodes;
   .filter-feedback:not(:has(p:empty)) { padding-top: .7rem; }
   .clear { padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: .25em; }
   .featured { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; margin-top: 2.6rem; padding: 2.6rem clamp(1.5rem, 4vw, 3rem); background: #e9efe6; }
-  .featured-label { display: flex; flex-direction: column; gap: .3rem; color: var(--accent); font: 600 .9rem/1.5 var(--sans); }
-  .featured-label span + span { color: #728074; font: italic .9rem/1.5 var(--latin); }
+  .featured-label { color: var(--accent); font: 600 .9rem/1.5 var(--sans); }
   .episode-show { color: #728074; font: italic .95rem/1.5 var(--latin); }
   .episode h3 { margin: .6rem 0 0; font: 400 clamp(1.55rem, 2.7vw, 2.1rem)/1.25 var(--latin); text-wrap: balance; }
   .episode h3 a { text-decoration: none; }
@@ -130,8 +120,6 @@ const [latest, ...archive] = episodes;
     .cover-copy { padding: 1rem 0 2rem; }
     .cover-copy h1 br { display: none; }
     .cover-copy h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
-    .cover-description { margin-top: 1rem; }
-    .cover-description br { display: none; }
     .cover-art { min-height: 0; aspect-ratio: 1.65; }
     .collection { margin-top: 4rem; }
     .collection-heading { align-items: start; flex-direction: column; gap: .6rem; }
