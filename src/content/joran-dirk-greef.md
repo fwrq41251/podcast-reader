@@ -2,6 +2,7 @@
 originalTitle: 'How TigerBeetle code looks | Joran Dirk Greef'
 show: Wookash Podcast
 guest: Joran Dirk Greef
+topics: ['数据库', '系统设计']
 date: '2026-09-19'
 duration: '1 小时 17 分钟'
 video: 'https://www.youtube.com/watch?v=NjiIGm1988U'

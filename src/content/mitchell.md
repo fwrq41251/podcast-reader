@@ -3,6 +3,7 @@ title: Mitchell Hashimoto 再造终端
 originalTitle: 'Mitchell Hashimoto Reinvents the Terminal... Again'
 show: The Standup with ThePrimeagen
 guest: Mitchell Hashimoto
+topics: ['开发工具', '系统设计']
 date: '2026-11-20'
 video: 'https://www.youtube.com/watch?v=PEuGhjZnScI'
 references: 'https://hellobro.ai/ai/v/2026-11-22/mitchell-hashimoto-talks-rex-thestandup'

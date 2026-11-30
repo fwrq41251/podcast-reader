@@ -3,7 +3,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "episode:new": "node scripts/new-episode.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-serif-sc": "^5.3.1",

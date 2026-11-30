@@ -3,6 +3,7 @@ title: Anthropic 如何构建软件
 originalTitle: 'How Anthropic builds software in 2026 with Katelyn Lesse'
 show: The Pragmatic Engineer
 guest: Katelyn Lesse
+topics: ['AI 与软件开发', '软件工程']
 date: '2026-11-25'
 video: 'https://www.youtube.com/watch?v=9oNvKMd7xJo'
 transcript: 'https://ulisten.ai/channels/pragmatic-engineer/how-anthropic-builds-software-in-2026-with-katelyn-lesse_9oNvKMd7xJo/transcript'

@@ -3,6 +3,7 @@ title: 软件行业正在发生什么？
 originalTitle: 'What Is Happening to Software? | Anton'
 show: Wookash Podcast
 guest: Anton Mikhailov
+topics: ['AI 与软件开发', '软件工程']
 date: '2026-11-14'
 duration: '3 小时 16 分钟'
 video: 'https://www.youtube.com/watch?v=mf4doUWkZz4'

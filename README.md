@@ -27,7 +27,15 @@ PAGES_BASE=/podcast-reader npm run build
 
 先查找并核对节目原文，再撰写中文导读。[内容整理指南](docs/episode-guide.md)记录了资料获取、摘要质量标准、来源标注和发布前检查；[TigerBeetle 一期](src/content/joran-dirk-greef.md)可以作为写作参考。
 
-以添加 `example` 为例，只需要添加一个 Markdown 文件。
+可以先生成本地草稿：
+
+```sh
+npm run episode:new -- 'https://www.youtube.com/watch?v=VIDEO_ID' --slug example
+```
+
+命令需要 Node.js；安装并配置 `yt-dlp` 后，还会尝试获取视频信息和英文字幕。它会提示核对资料，草稿保存在已被 Git 忽略的 `drafts/`，字幕保存在系统临时目录，具体路径会显示在终端。未安装工具或获取失败时仍可创建空白草稿；非交互运行时，节目名称和嘉宾留空。视频上传日期不一定是节目发布日期，所有字段和字幕都需核对。脚本不会覆盖已有草稿或同名正式单集，也不会自动发布。完成资料核对和导读撰写后，才将草稿移入 `src/content/`；字幕文件不会自动进入网站或仓库。
+
+也可以手动添加 Markdown 文件。以 `example` 为例：
 
 新建 `src/content/example.md`：
 
@@ -40,6 +48,7 @@ guest: Guest Name
 date: '2026-01-01'
 video: 'https://www.youtube.com/watch?v=VIDEO_ID'
 transcript: 'https://example.com/transcript'
+topics: ['软件工程', '游戏设计']
 description: 用一两句话介绍这期节目的主要内容。
 ---
 
@@ -54,7 +63,7 @@ description: 用一两句话介绍这期节目的主要内容。
 在这里继续展开。
 ```
 
-`originalTitle`、`show`、`guest`、`date`、`video` 和 `description` 必须填写，其中 `date` 必须是带引号的 `YYYY-MM-DD` 格式。`title` 可以作为内容记录保留。`transcript` 是可选的英文逐字稿链接；如果没有可靠的公开链接，删除这一行。也可以用可选的 `references` 字段记录补充资料链接。
+`originalTitle`、`show`、`guest`、`date`、`video` 和 `description` 必须填写，其中 `date` 必须是带引号的 `YYYY-MM-DD` 格式。`title` 可以作为内容记录保留。`topics` 是可选的主题字符串数组，尽量沿用已有主题；首页可以按主题筛选，也可以搜索标题、节目、嘉宾、简介和主题。`transcript` 是可选的英文逐字稿链接；如果没有可靠的公开链接，删除这一行。也可以用可选的 `references` 字段记录补充资料链接。
 
 正文使用二级标题 `##` 划分章节，页面会自动从二级标题生成目录；三级标题 `###` 可以用于章节内的小标题。英文逐字稿链接指向外部页面，网站不会自动下载或保存逐字稿。整理内容时，区分嘉宾观点、主持人的提问与资料核对的范围。
 
@@ -77,6 +86,8 @@ src/pages/index.astro     首页和节目列表
 src/pages/episodes/       单集页面
 src/layouts/Shell.astro   公共页面布局
 src/styles/site.css       网站样式
+scripts/new-episode.mjs   本地单集草稿工具
+drafts/                   本地草稿，不提交
 public/                   图片等静态资源
 .github/workflows/        GitHub Pages 部署流程
 docs/episode-guide.md     原文获取和中文导读的整理指南

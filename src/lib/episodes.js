@@ -15,6 +15,11 @@ export const episodes = Object.entries(modules).map(([path, episode]) => {
     throw new Error(`${path}: "date" must be a quoted YYYY-MM-DD string`);
   }
 
+  if (frontmatter.topics !== undefined && (!Array.isArray(frontmatter.topics) ||
+    frontmatter.topics.some((topic) => typeof topic !== 'string' || !topic.trim()))) {
+    throw new Error(`${path}: "topics" must be an array of non-empty strings`);
+  }
+
   return { slug, ...episode };
 }).sort((first, second) =>
   second.frontmatter.date.localeCompare(first.frontmatter.date) || first.slug.localeCompare(second.slug)

@@ -2,6 +2,7 @@
 originalTitle: 'Jason Rohrer and his rocket chess piece'
 show: Wookash Podcast
 guest: Jason Rohrer
+topics: ['游戏设计', '开发工具']
 date: '2026-08-29'
 duration: '1 小时 51 分钟'
 video: 'https://www.youtube.com/watch?v=lS6W4RCgDL4'

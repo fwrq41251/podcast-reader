@@ -3,6 +3,7 @@ import Shell from '../layouts/Shell.astro';
 import { episodes } from '../lib/episodes.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topics = [...new Set(episodes.flatMap(({ frontmatter }) => frontmatter.topics ?? []))];
 ---
 <Shell title="Podcast Notes" description="英文播客的中文导读。">
   <main id="main" class="home">
@@ -22,9 +23,19 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <p>英文播客 · 中文导读</p>
       </div>
+      <div class="library-filter" data-library-filter hidden>
+        <label for="episode-search">寻找一场对话</label>
+        <input id="episode-search" type="search" placeholder="搜索节目、嘉宾或主题" autocomplete="off" />
+        <div class="topic-list" aria-label="按主题筛选">
+          <button type="button" data-topic="" aria-pressed="true">全部</button>
+          {topics.map((topic) => <button type="button" data-topic={topic} aria-pressed="false">{topic}</button>)}
+        </div>
+        <p class="filter-status" role="status" aria-live="polite"></p>
+        <button class="filter-clear" type="button" hidden>清除筛选</button>
+      </div>
       <div class="home-episodes">
         {episodes.map(({ slug, frontmatter: episode }) => (
-          <article class="home-episode">
+          <article class="home-episode" data-search={[episode.originalTitle, episode.title, episode.show, episode.guest, episode.description, ...(episode.topics ?? [])].filter(Boolean).join(' ')} data-topics={JSON.stringify(episode.topics ?? [])}>
             <p class="episode-show" lang="en">{episode.show}</p>
             <h3 lang="en"><a href={`${base}/episodes/${slug}/`}>{episode.originalTitle}</a></h3>
             <p class="episode-description">{episode.description}</p>
@@ -35,3 +46,47 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     </section>
   </main>
 </Shell>
+
+<script>
+  const filter = document.querySelector('[data-library-filter]');
+  const search = document.querySelector<HTMLInputElement>('#episode-search');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.home-episode')];
+  const status = document.querySelector<HTMLElement>('.filter-status');
+  const clear = document.querySelector<HTMLButtonElement>('.filter-clear');
+
+  if (filter && search && status && clear) {
+    let selectedTopic = '';
+    const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase().trim();
+    const update = () => {
+      const query = normalize(search.value);
+      let visible = 0;
+      for (const card of cards) {
+        const matchesText = normalize(card.dataset.search ?? '').includes(query);
+        const matchesTopic = !selectedTopic || JSON.parse(card.dataset.topics ?? '[]').includes(selectedTopic);
+        card.hidden = !(matchesText && matchesTopic);
+        if (!card.hidden) visible++;
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.topic === selectedTopic));
+      }
+      const filtering = Boolean(query || selectedTopic);
+      status.textContent = filtering ? (visible ? `找到 ${visible} 期节目` : '没有找到相关节目。') : '';
+      clear.hidden = !filtering;
+    };
+    search.addEventListener('input', update);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        selectedTopic = button.dataset.topic ?? '';
+        update();
+      });
+    }
+    clear.addEventListener('click', () => {
+      search.value = '';
+      selectedTopic = '';
+      update();
+      search.focus();
+    });
+    filter.removeAttribute('hidden');
+  }
+</script>

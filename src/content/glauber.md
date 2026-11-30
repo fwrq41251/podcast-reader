@@ -3,6 +3,7 @@ title: 比 SQLite 更好吗？
 originalTitle: 'Can You Build a Better SQLite? | Glauber Costa'
 show: Wookash Podcast
 guest: Glauber Costa
+topics: ['数据库', '系统设计']
 date: '2026-10-17'
 duration: '1 小时 35 分钟'
 video: 'https://podcasters.spotify.com/pod/show/lukasz-sciga/episodes/Can-You-Build-a-Better-SQLite---Glauber-Costa-e3qkb61'

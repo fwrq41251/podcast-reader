@@ -2,6 +2,7 @@
 originalTitle: 'Design breakdown - Order of the Sinking Star'
 show: Wookash Podcast
 guest: Jonathan Blow
+topics: ['游戏设计']
 date: '2026-10-07'
 duration: '1 小时 39 分钟'
 video: 'https://www.youtube.com/watch?v=oqzxs6vig18'
