@@ -25,6 +25,8 @@ PAGES_BASE=/podcast-reader npm run build
 
 ## 添加一集
 
+先查找并核对节目原文，再撰写中文导读。[内容整理指南](docs/episode-guide.md)记录了资料获取、摘要质量标准、来源标注和发布前检查；[TigerBeetle 一期](src/content/joran-dirk-greef.md)可以作为写作参考。
+
 以添加 `example` 为例，只需要添加一个 Markdown 文件。
 
 新建 `src/content/example.md`：
@@ -77,4 +79,5 @@ src/layouts/Shell.astro   公共页面布局
 src/styles/site.css       网站样式
 public/                   图片等静态资源
 .github/workflows/        GitHub Pages 部署流程
+docs/episode-guide.md     原文获取和中文导读的整理指南
 ```
