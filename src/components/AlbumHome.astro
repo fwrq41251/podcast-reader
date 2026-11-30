@@ -1,0 +1,176 @@
+---
+import Shell from '../layouts/Shell.astro';
+import { episodes } from '../lib/episodes.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const topics = [...new Set(episodes.flatMap(({ frontmatter }) => frontmatter.topics ?? []))];
+const [latest, ...archive] = episodes;
+---
+<Shell title="Podcast Notes" description="英文播客的中文导读。">
+  <main id="main" class="album">
+    <header class="album-cover">
+      <div class="cover-copy">
+        <h1 lang="en">Podcast<br />Notes<span>.</span></h1>
+      </div>
+      <figure class="cover-art">
+        <img src={`${base}/mountain-watercolor.jpg`} width="1536" height="1024" alt="水彩画中的山谷，晨雾穿过林间，河水沿山脚弯向远方" />
+      </figure>
+    </header>
+
+    <section class="collection" aria-label="节目目录">
+
+      <div class="filter" data-filter hidden>
+        <div class="filter-bar">
+          <label class="search">
+            <span class="visually-hidden">搜索节目、嘉宾或主题</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 4.5 4.5"></path></svg>
+            <input type="search" placeholder="搜索节目、嘉宾或主题" autocomplete="off" />
+          </label>
+          <details class="topic-picker">
+            <summary><span class="topic-caption">按主题浏览</span> <span class="topic-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="topic-list" aria-label="主题">
+              <button type="button" data-topic="" aria-pressed="true">全部主题</button>
+              {topics.map((topic) => <button type="button" data-topic={topic} aria-pressed="false">{topic}</button>)}
+            </div>
+          </details>
+        </div>
+        <div class="filter-feedback">
+          <p role="status" aria-live="polite"></p>
+          <button class="clear" type="button" hidden>清除筛选</button>
+        </div>
+      </div>
+
+      {latest && (
+        <article class="featured episode" data-search={[latest.frontmatter.originalTitle, latest.frontmatter.title, latest.frontmatter.show, latest.frontmatter.guest, latest.frontmatter.description, ...(latest.frontmatter.topics ?? [])].filter(Boolean).join(' ')} data-topics={JSON.stringify(latest.frontmatter.topics ?? [])}>
+          <div class="featured-label">最近收录</div>
+          <div class="featured-content">
+            <p class="episode-show" lang="en">{latest.frontmatter.show}</p>
+            <h3 lang="en"><a href={`${base}/episodes/${latest.slug}/`}>{latest.frontmatter.originalTitle}</a></h3>
+            <p class="episode-description">{latest.frontmatter.description}</p>
+            <a class="read-link" href={`${base}/episodes/${latest.slug}/`} aria-label={`阅读 ${latest.frontmatter.originalTitle} 中文导读`}>阅读这篇导读</a>
+          </div>
+        </article>
+      )}
+
+      <div class="archive">
+        {archive.map(({ slug, frontmatter: episode }) => (
+          <article class="archive-item episode" data-search={[episode.originalTitle, episode.title, episode.show, episode.guest, episode.description, ...(episode.topics ?? [])].filter(Boolean).join(' ')} data-topics={JSON.stringify(episode.topics ?? [])}>
+            <div class="archive-title">
+              <p class="episode-show" lang="en">{episode.show}</p>
+              <h3 lang="en"><a href={`${base}/episodes/${slug}/`}>{episode.originalTitle}</a></h3>
+            </div>
+            <div class="archive-copy">
+              <p class="episode-description">{episode.description}</p>
+              <a class="read-link" href={`${base}/episodes/${slug}/`} aria-label={`阅读 ${episode.originalTitle} 中文导读`}>阅读导读</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+</Shell>
+
+<style>
+  .album { width: min(100%, 68rem); margin: 0 auto; padding: clamp(2rem, 6vw, 5rem) 0 7rem; }
+  .album-cover { display: grid; grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.4fr); align-items: center; min-height: 26rem; }
+  .cover-copy { padding: 2rem 2rem 2rem clamp(0rem, 3vw, 2rem); }
+  .cover-copy h1 { margin: 0; color: var(--ink); font: 400 clamp(3.4rem, 6.5vw, 6rem)/.98 var(--latin); letter-spacing: -.045em; }
+  .cover-copy h1 span { color: #93a38e; }
+  .cover-art { height: 100%; min-height: 26rem; overflow: hidden; }
+  .cover-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .collection { width: min(100%, 57rem); margin: clamp(5rem, 9vw, 8rem) auto 0; }
+  .filter { padding: 1.3rem 0 0; border-top: 1px solid var(--rule); }
+  .filter-bar { display: flex; align-items: start; justify-content: space-between; gap: 1rem; }
+  .search { display: flex; align-items: center; gap: .7rem; width: min(100%, 22rem); border-bottom: 1px solid transparent; }
+  .search:focus-within { border-bottom-color: var(--accent); }
+  .search svg { width: 1.1rem; height: 1.1rem; flex: none; fill: none; stroke: #6d7c70; stroke-width: 1.5; }
+  .search input { width: 100%; padding: .55rem 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: .95rem/1.5 var(--sans); }
+  .search input::placeholder { color: #77867a; opacity: 1; }
+  .topic-picker { position: relative; flex: none; }
+  .topic-picker summary { padding: .55rem 0; color: var(--quiet); cursor: pointer; font-size: .9rem; list-style: none; }
+  .topic-picker summary::-webkit-details-marker { display: none; }
+  .topic-chevron { display: inline-block; margin-left: .35rem; transition: transform .15s; }
+  .topic-picker[open] .topic-chevron { transform: rotate(180deg); }
+  .topic-list { position: absolute; right: 0; z-index: 1; display: grid; min-width: 12rem; padding: .7rem; border: 1px solid var(--rule); background: #f8f9f4; box-shadow: 0 .5rem 1.5rem #27382e10; }
+  .topic-list button { padding: .55rem .7rem; border: 0; background: transparent; color: var(--quiet); text-align: left; cursor: pointer; font: .9rem/1.5 var(--sans); }
+  .topic-list button:hover, .topic-list button[aria-pressed="true"] { background: var(--wash); color: var(--accent); }
+  .filter-feedback { display: flex; align-items: baseline; gap: 1rem; color: var(--quiet); font-size: .875rem; }
+  .filter-feedback:not(:has(p:empty)) { padding-top: .7rem; }
+  .clear { padding: 0; border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; text-decoration: underline; text-underline-offset: .25em; }
+  .featured { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; margin-top: 2.6rem; padding: 2.6rem clamp(1.5rem, 4vw, 3rem); background: #e9efe6; }
+  .featured-label { color: var(--accent); font: 600 .9rem/1.5 var(--sans); }
+  .episode-show { color: #728074; font: italic .95rem/1.5 var(--latin); }
+  .episode h3 { margin: .6rem 0 0; font: 400 clamp(1.55rem, 2.7vw, 2.1rem)/1.25 var(--latin); text-wrap: balance; }
+  .episode h3 a { text-decoration: none; }
+  .episode h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .episode-description { margin-top: 1rem; color: var(--quiet); font: 400 1rem/1.9 var(--serif); }
+  .read-link { display: inline-block; margin-top: 1.2rem; color: var(--accent); font-size: .9rem; text-decoration-thickness: 1px; }
+  .archive { margin-top: 2.8rem; }
+  .archive-item { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 2.2rem 0; border-top: 1px solid var(--rule); }
+  .archive-item .episode-description { margin-top: 0; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  @media (max-width: 760px) {
+    .album { padding-top: 2rem; }
+    .album-cover { grid-template-columns: 1fr; min-height: 0; }
+    .cover-copy { padding: 1rem 0 2rem; }
+    .cover-copy h1 br { display: none; }
+    .cover-copy h1 { font-size: clamp(3rem, 10vw, 4.5rem); }
+    .cover-art { min-height: 0; aspect-ratio: 1.65; }
+    .collection { margin-top: 4rem; }
+    .featured { grid-template-columns: 1fr; gap: 1.5rem; }
+    .archive-item { grid-template-columns: 1fr; gap: .7rem; }
+  }
+  @media (max-width: 460px) {
+    .filter-bar { flex-direction: column; gap: .5rem; }
+    .topic-list { right: auto; left: 0; }
+    .featured { padding: 1.8rem 1.4rem; }
+  }
+  @media (forced-colors: active) {
+    .search:focus-within { outline: 2px solid CanvasText; outline-offset: 3px; }
+  }
+</style>
+
+<script>
+  const filter = document.querySelector<HTMLElement>('[data-filter]');
+  const search = document.querySelector<HTMLInputElement>('.search input');
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.episode')];
+  const status = document.querySelector<HTMLElement>('.filter-feedback p');
+  const clear = document.querySelector<HTMLButtonElement>('.clear');
+  const picker = document.querySelector<HTMLDetailsElement>('.topic-picker');
+  const caption = document.querySelector<HTMLElement>('.topic-caption');
+
+  if (filter && search && status && clear && picker && caption) {
+    let selectedTopic = '';
+    const normalize = (text: string) => text.normalize('NFKC').toLocaleLowerCase().trim();
+    const update = () => {
+      const query = normalize(search.value);
+      let visible = 0;
+      for (const card of cards) {
+        card.hidden = !normalize(card.dataset.search ?? '').includes(query) ||
+          Boolean(selectedTopic && !JSON.parse(card.dataset.topics ?? '[]').includes(selectedTopic));
+        if (!card.hidden) visible++;
+      }
+      for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.topic === selectedTopic));
+      caption.textContent = selectedTopic || '按主题浏览';
+      const filtering = Boolean(query || selectedTopic);
+      status.textContent = filtering ? (visible ? `找到 ${visible} 期节目` : '没有找到相关节目。') : '';
+      clear.hidden = !filtering;
+    };
+    search.addEventListener('input', update);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        selectedTopic = button.dataset.topic ?? '';
+        picker.open = false;
+        update();
+      });
+    }
+    clear.addEventListener('click', () => {
+      search.value = '';
+      selectedTopic = '';
+      update();
+      search.focus();
+    });
+    filter.hidden = false;
+  }
+</script>

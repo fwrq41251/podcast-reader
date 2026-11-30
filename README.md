@@ -82,7 +82,8 @@ GitHub Pages 站点使用 `/podcast-reader/` 子路径；部署工作流通过 `
 ```text
 src/content/              单集 Markdown 内容
 src/lib/episodes.js       自动读取、检查并排序单集
-src/pages/index.astro     首页和节目列表
+src/pages/index.astro     首页入口
+src/components/AlbumHome.astro 首页和节目列表
 src/pages/episodes/       单集页面
 src/layouts/Shell.astro   公共页面布局
 src/styles/site.css       网站样式
