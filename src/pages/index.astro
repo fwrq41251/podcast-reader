@@ -2,9 +2,13 @@
 import Shell from '../layouts/Shell.astro';
 import { frontmatter as glauber } from '../content/glauber.md';
 import { frontmatter as anton } from '../content/anton.md';
+import { frontmatter as mitchell } from '../content/mitchell.md';
+import { frontmatter as katelyn } from '../content/katelyn.md';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const episodes = [
+  { ...katelyn, slug: 'katelyn' },
+  { ...mitchell, slug: 'mitchell' },
   { ...anton, slug: 'anton' },
   { ...glauber, slug: 'glauber' },
 ];

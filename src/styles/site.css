@@ -33,8 +33,9 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 .library-heading h2 { margin-top: .25rem; font: 600 clamp(1.5rem, 2.5vw, 1.9rem)/1.5 var(--serif); }
 .library-heading > p { color: var(--quiet); font-size: .875rem; }
 .home-episodes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.home-episode { display: flex; flex-direction: column; align-items: start; padding: 2rem 2.5rem 0 0; }
-.home-episode + .home-episode { padding-left: 2.5rem; padding-right: 0; border-left: 1px solid var(--rule); }
+.home-episode { display: flex; flex-direction: column; align-items: start; padding: 2rem 2.5rem 2rem 0; }
+.home-episode:nth-child(even) { padding-left: 2.5rem; padding-right: 0; border-left: 1px solid var(--rule); }
+.home-episode:nth-child(n+3) { border-top: 1px solid var(--rule); }
 .episode-show { color: var(--quiet); font: italic .95rem/1.5 var(--latin); }
 .home-episode h3 { margin-top: .65rem; font: 400 clamp(1.6rem, 2.5vw, 2.05rem)/1.28 var(--latin); text-wrap: balance; }
 .home-episode h3 a { text-decoration: none; }
@@ -124,7 +125,7 @@ h1 {
   .frame { width: min(calc(100% - 3rem), 42rem); }
   .home-art img { aspect-ratio: 1.45; }
   .home-episodes { grid-template-columns: 1fr; }
-  .home-episode, .home-episode + .home-episode { padding: 1.8rem 0; border-left: 0; }
+  .home-episode, .home-episode:nth-child(even) { padding: 1.8rem 0; border-left: 0; }
   .home-episode + .home-episode { border-top: 1px solid var(--rule); }
   .library-heading { align-items: start; flex-direction: column; gap: .4rem; }
   .cover img { aspect-ratio: 1.6; }
