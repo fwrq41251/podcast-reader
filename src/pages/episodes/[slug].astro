@@ -1,13 +1,11 @@
 ---
 import Shell from '../../layouts/Shell.astro';
-import * as mitchell from '../../content/mitchell.md';
-import * as katelyn from '../../content/katelyn.md';
+import { episodes } from '../../lib/episodes.js';
 
 export function getStaticPaths() {
-  return [
-    { params: { slug: 'mitchell' }, props: { episode: mitchell } },
-    { params: { slug: 'katelyn' }, props: { episode: katelyn } },
-  ];
+  return episodes
+    .filter(({ slug }) => !['anton', 'glauber'].includes(slug))
+    .map(({ slug, ...episode }) => ({ params: { slug }, props: { episode } }));
 }
 
 const { Content, frontmatter: episode, getHeadings } = Astro.props.episode;

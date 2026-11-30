@@ -1,17 +1,8 @@
 ---
 import Shell from '../layouts/Shell.astro';
-import { frontmatter as glauber } from '../content/glauber.md';
-import { frontmatter as anton } from '../content/anton.md';
-import { frontmatter as mitchell } from '../content/mitchell.md';
-import { frontmatter as katelyn } from '../content/katelyn.md';
+import { episodes } from '../lib/episodes.js';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const episodes = [
-  { ...katelyn, slug: 'katelyn' },
-  { ...mitchell, slug: 'mitchell' },
-  { ...anton, slug: 'anton' },
-  { ...glauber, slug: 'glauber' },
-];
 ---
 <Shell title="Podcast Notes" description="英文播客的中文导读。">
   <main id="main" class="home">
@@ -32,12 +23,12 @@ const episodes = [
         <p>英文播客 · 中文导读</p>
       </div>
       <div class="home-episodes">
-        {episodes.map((episode) => (
+        {episodes.map(({ slug, frontmatter: episode }) => (
           <article class="home-episode">
             <p class="episode-show" lang="en">{episode.show}</p>
-            <h3 lang="en"><a href={`${base}/episodes/${episode.slug}/`}>{episode.originalTitle}</a></h3>
+            <h3 lang="en"><a href={`${base}/episodes/${slug}/`}>{episode.originalTitle}</a></h3>
             <p class="episode-description">{episode.description}</p>
-            <a class="episode-link" href={`${base}/episodes/${episode.slug}/`} aria-label={`阅读 ${episode.originalTitle} 中文导读`}>阅读导读</a>
+            <a class="episode-link" href={`${base}/episodes/${slug}/`} aria-label={`阅读 ${episode.originalTitle} 中文导读`}>阅读导读</a>
           </article>
         ))}
       </div>
